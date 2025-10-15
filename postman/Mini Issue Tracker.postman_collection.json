@@ -1,0 +1,144 @@
+{
+	"info": {
+		"_postman_id": "8af2c9dd-b9ca-41a2-8b21-77d43d4b8d7d",
+		"name": "Mini Issue Tracker",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "48953436",
+		"_collection_link": "https://ayabr360-9412208.postman.co/workspace/aya-br's-Workspace~58b782ca-01fb-426b-87ed-6574cf8b51a1/collection/48953436-8af2c9dd-b9ca-41a2-8b21-77d43d4b8d7d?action=share&source=collection_link&creator=48953436"
+	},
+	"item": [
+		{
+			"name": "Project",
+			"item": [
+				{
+					"name": "CreateProject",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"description": "### 📌 إنشاء مشاريع جديدة\n\n- **النوع:** `POST`\n    \n- **المسار:** `/api/projects`\n    \n- **الوصف:**  \n    ينشئ مجموعة من المشاريع دفعة واحدة، كل مشروع يحتوي على اسم، رمز، ووصف. يُستخدم هذا المسار في مرحلة الإعداد الأولي لتجهيز بيئة العمل.\n    \n\n#### Body (JSON Array):\n\n``` json\n[\n  {\n    \"name\": \"نظام تتبع المهام\",\n    \"code\": \"TASKSYS\",\n    \"description\": \"مشروع لتتبع المهام والمشاكل داخل الفريق\"\n  },\n  {\n    \"name\": \"نظام إدارة المحتوى\",\n    \"code\": \"CMS2025\",\n    \"description\": \"مشروع لإدارة المقالات والصفحات\"\n  }\n]\n\n ```"
+					},
+					"response": []
+				},
+				{
+					"name": "ShowProject",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"description": "### 📂 عرض قائمة المشاريع\n\n- **النوع:** `GET`\n    \n- **المسار:** `/api/projects`\n    \n- **الوصف:**  \n    يعرض جميع المشاريع الموجودة في النظام، مع تفاصيل كل مشروع مثل الاسم، الرمز، والوصف. يُستخدم هذا المسار لعرض المشاريع المتاحة عند إنشاء أو تصفية المهام.\n    \n\n#### الاستجابة المتوقعة:\n\n``` json\n[\n  {\n    \"id\": 1,\n    \"name\": \"نظام تتبع المهام\",\n    \"code\": \"TASKSYS\",\n    \"description\": \"مشروع لتتبع المهام والمشاكل داخل الفريق\",\n    \"created_at\": \"2025-10-15T20:33:13.000000Z\"\n  },\n  {\n    \"id\": 2,\n    \"name\": \"نظام إدارة المحتوى\",\n    \"code\": \"CMS2025\",\n    \"description\": \"مشروع لإدارة المقالات والصفحات\",\n    \"created_at\": \"2025-10-15T20:33:13.000000Z\"\n  }\n]\n\n ```"
+					},
+					"response": []
+				},
+				{
+					"name": "DeleteProject",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"description": "### 🗑️ حذف مشروع\n\n- **النوع:** `DELETE`\n    \n- **المسار:** `/api/projects/{id}`\n    \n- **الوصف:**  \n    يحذف مشروعًا محددًا من النظام بناءً على معرفه (`id`). يُستخدم هذا المسار لإزالة المشاريع غير النشطة أو التي لم تعد مطلوبة.\n    \n\n#### مثال على الطلب:\n\n``` http\nDELETE /api/projects/1\n\n ```\n\nالاستجابة المتوقعة :\n\n{  \n\"id\": 1,  \n\"name\": \"نظام تتبع المهام\",  \n\"code\": \"TASKSYS\"  \n}"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "User",
+			"item": [
+				{
+					"name": "CreateUsers",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"description": "### 👥 إنشاء مستخدمين جدد\n\n- **النوع:** `POST`\n    \n- **المسار:** `/api/users`\n    \n- **الوصف:**  \n    ينشئ مجموعة من المستخدمين دفعة واحدة، كل مستخدم يحتوي على الاسم، البريد الإلكتروني، والدور داخل الفريق. يُستخدم هذا المسار في مرحلة الإعداد الأولي لتجهيز أعضاء الفريق.\n    \n\n#### Body (JSON Array):\n\n``` json\n[\n  {\n    \"name\": \"آية\",\n    \"email\": \"aya@example.com\",\n    \"role\": \"admin\"\n  },\n  {\n    \"name\": \"آيات\",\n    \"email\": \"ayaat@example.com\",\n    \"role\": \"member\"\n  },\n  {\n    \"name\": \"ملك\",\n    \"email\": \"malak@example.com\",\n    \"role\": \"member\"\n  },\n  {\n    \"name\": \"أنس\",\n    \"email\": \"anas@example.com\",\n    \"role\": \"member\"\n  }\n]\n\n ```"
+					},
+					"response": []
+				},
+				{
+					"name": "ShowUsers",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"description": "اظهار كل المستخدمين"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Issue",
+			"item": [
+				{
+					"name": "CreateIssue",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"description": "### 🐞 إنشاء مشكلة جديدة\n\n- **النوع:** `POST`\n    \n- **المسار:** `/api/issues`\n    \n- **الوصف:**  \n    ينشئ مشكلة جديدة داخل مشروع محدد، مع تحديد الحالة، الأولوية، المبلغ عنها، الشخص المكلّف، التسميات، وفترة التنفيذ. يُستخدم هذا المسار لتسجيل المشاكل أو المهام التي تحتاج إلى معالجة ضمن فريق العمل.\n    \n\n#### Body (JSON Array):\n\n``` json\n[\n  {\n    \"title\": \"API endpoint returns 500 error\",\n    \"code\": \"ISS-001\",\n    \"status\": \"open\",\n    \"priority\": \"high\",\n    \"project_id\": 2,\n    \"reporter_id\": 1,\n    \"assignee_id\": 3,\n    \"label_ids\": [1, 2],\n    \"due_window\": {\n      \"start\": \"2025-10-20\",\n      \"end\": \"2025-10-25\"\n    }\n  }\n]\nالحقول المطلوبة:\ntitle: عنوان المشكلة\n\ncode: رمز مختصر للمشكلة\n\nstatus: حالة المشكلة (open أو closed)\n\npriority: درجة الأولوية (high, medium, low)\n\nproject_id: معرف المشروع المرتبط\n\nreporter_id: معرف المستخدم الذي أبلغ عن المشكلة\n\nassignee_id: معرف المستخدم المكلّف بحل المشكلة\n\nlabel_ids: مصفوفة معرفات التسميات المرتبطة\n\ndue_window: فترة التنفيذ (كائن يحتوي على start و end)\n\n ```"
+					},
+					"response": []
+				},
+				{
+					"name": "ShowIssue",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"description": "اظهار كل المشاكل"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Label",
+			"item": [
+				{
+					"name": "CreateLabel",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"description": "### 🏷️ إنشاء تسمية جديدة (Label)\n\n- **النوع:** `POST`\n    \n- **المسار:** `/api/labels`\n    \n- **الوصف:**  \n    ينشئ تسمية جديدة يمكن ربطها بالمشاكل (Issues) لتصنيفها حسب النوع أو الأولوية أو الحالة. يُستخدم هذا المسار لتوسيع نظام التصنيف داخل المشروع.\n    \n\n#### Body (JSON Object):\n\n``` json\n{\n  \"name\": \"أولوية عالية\",\n  \"color\": \"#ff0000\"\n}\n\n ```\n\n#### الحقول المطلوبة:\n\n- `name`: اسم التسمية (مثلاً: \"أولوية عالية\", \"قيد المراجعة\")\n    \n- `color`: رمز اللون المرتبط بالتسمية بصيغة HEX (مثلاً: `#ff0000`)"
+					},
+					"response": []
+				},
+				{
+					"name": "ShowLabels",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"description": "اظهار كل الlabels"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Report",
+			"item": [
+				{
+					"name": "Open-Issue",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"description": "### 📋 عرض المشاكل المفتوحة لمشروع معيّن\n\n- **النوع:** `GET`\n    \n- **المسار:** `/api/reports/open-issues/{project_id}`\n    \n- **الوصف:**  \n    يعرض جميع المشاكل المفتوحة المرتبطة بمشروع معيّن، بناءً على معرف المشروع (`project_id`). يُستخدم هذا المسار لتحليل حالة المشروع ومعرفة المهام التي لم تُنجز بعد.\n    \n\n#### مثال على الطلب:\n\n``` http\nGET /api/reports/open-issues/2\n\n ```"
+					},
+					"response": []
+				},
+				{
+					"name": "Issue_with_Comment",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"description": "### 💬 عرض عدد التعليقات لكل مشكلة\n\n- **النوع:** `GET`\n    \n- **المسار:** `/api/reports/issues-with-comments`\n    \n- **الوصف:**  \n    يعرض قائمة بجميع المشاكل الموجودة في النظام، مع عدد التعليقات المرتبطة بكل مشكلة. يُستخدم هذا المسار لتحليل التفاعل مع كل مشكلة وتحديد المشاكل التي نوقشت بشكل أوسع.\n    \n\n#### الاستجابة المتوقعة:\n\n``` json\n[\n  {\n    \"id\": 1,\n    \"title\": \"API endpoint returns 500 error\",\n    \"comments_count\": 2,\n    \"labels\": [...],\n    \"assignee\": {...}\n  },\n  {\n    \"id\": 2,\n    \"title\": \"Validation fails silently\",\n    \"comments_count\": 0,\n    \"labels\": [...],\n    \"assignee\": {...}\n  }\n]\n\n ```"
+					},
+					"response": []
+				},
+				{
+					"name": "Completed-Issue",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"description": "### ✅ عرض عدد المشاكل المكتملة لكل مستخدم\n\n- **النوع:** `GET`\n    \n- **المسار:** `/api/reports/completed-issues-per-user`\n    \n- **الوصف:**  \n    يعرض إحصائية بعدد المشاكل التي تم إغلاقها (status = closed) لكل مستخدم قام بالإبلاغ عنها. يُستخدم هذا المسار لتحليل مساهمة كل عضو في الفريق من حيث عدد المهام المنجزة.\n    \n\n#### الاستجابة المتوقعة:\n\n``` json\n[\n  {\n    \"id\": 1,\n    \"name\": \"آية\",\n    \"email\": \"aya@example.com\",\n    \"completed_issues_count\": 4\n  },\n  {\n    \"id\": 3,\n    \"name\": \"ملك\",\n    \"email\": \"malak@example.com\",\n    \"completed_issues_count\": 1\n  }\n]\n\n ```"
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}
